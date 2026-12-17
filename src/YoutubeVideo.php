@@ -7,7 +7,7 @@ use Justijndepover\EmbedVideo\VideoContract;
 
 class YoutubeVideo extends Video implements VideoContract
 {
-    public static $regex = '%^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube\.com|youtu.be))(\/(?:[\w\-]+\?v=|embed\/|v\/)?)([\w\-]+)(\S+)?$%im';
+    public static $regex = '%^((?:https?:)?\/\/)?((?:www|m)\.)?((?:youtube\.com|youtu.be))(\/(?:[\w\-]+\?v=|embed\/|shorts\/|v\/)?)([\w\-]+)(\S+)?$%im';
 
     public function embed(): string
     {

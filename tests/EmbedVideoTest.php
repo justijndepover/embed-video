@@ -107,6 +107,27 @@ class EmbedVideoTest extends TestCase
     }
 
     /** @test */
+    public function it_supports_youtube_shorts()
+    {
+        $urls = [
+            'https://www.youtube.com/shorts/hOpz8_JElw4',
+            'https://youtube.com/shorts/hOpz8_JElw4?feature=share',
+            'https://m.youtube.com/shorts/hOpz8_JElw4',
+        ];
+
+        foreach ($urls as $url) {
+            $this->assertTrue(Video::validate($url));
+            $this->assertTrue(Video::validateYoutube($url));
+
+            $video = Video::from($url);
+
+            $this->assertTrue($video->isYoutube());
+            $this->assertEquals('hOpz8_JElw4', $video->reference());
+            $this->assertEquals('https://www.youtube.com/embed/hOpz8_JElw4', $video->embedUrl());
+        }
+    }
+
+    /** @test */
     public function it_is_a_vimeo_url()
     {
         $video = Video::from('https://vimeo.com/452638847');

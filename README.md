@@ -13,6 +13,7 @@ For example:
 https://www.youtube.com/watch?v=dQw4w9WgXcQ
 https://youtu.be/dQw4w9WgXcQ
 https://www.youtube.com/embed/dQw4w9WgXcQ
+https://www.youtube.com/shorts/hOpz8_JElw4
 ```
 are all valid youtube links, but to embed an iFrame, you need the third option.
 
